@@ -1,9 +1,10 @@
 const componentsDir = `./_includes/components/`;
 
-let Header = require(componentsDir + "header.js")
-
 module.exports = (eleventyConfig) => {
-	eleventyConfig.addShortcode('Header', Header)
+    eleventyConfig.addPassthroughCopy("public");
+
+    let addShortcode = (name) => eleventyConfig.addShortcode(name, require(componentsDir + name.toLowerCase() + '.js'))
+	addShortcode('Header')
 
     return {
         dir: {
