@@ -1,10 +1,11 @@
 const componentsDir = `./_includes/components/`;
 
 module.exports = (eleventyConfig) => {
-    eleventyConfig.addPassthroughCopy("public");
+    eleventyConfig.addPassthroughCopy("public/images");
+    eleventyConfig.addWatchTarget('_site/public/css/output.css')
 
     let addShortcode = (name) => eleventyConfig.addShortcode(name, require(componentsDir + name.toLowerCase() + '.js'))
-	addShortcode('Header')
+
 
     return {
         dir: {

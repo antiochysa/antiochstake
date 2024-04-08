@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/x-icon" href="public/images/favicon.ico">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"/>
+    <link rel="icon" type="image/x-icon" href="/public/images/favicon.ico">
+    <link rel="stylesheet" href="./public/css/output.css"/>
     <title>{{ title }}</title>
   </head>
   <body>
-    {% Header "hey" %}
-    <h1>HEAD</h1>
+    {% include 'header.njk' %}
     {{ content | safe }}
+    {% include 'footer.njk' %}
   </body>
 </html>
