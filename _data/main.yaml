@@ -1,0 +1,58 @@
+headerlinks:
+  - text: Worship With Us
+    href: /worship
+  - text: Upcoming Events
+    href: "/#upcoming-events"
+cards:
+  - title: What We Believe
+    image: christus_statue.jpg
+    links:
+      - text: Get to Know Us
+        href: https://www.churchofjesuschrist.org/welcome/what-do-latter-day-saints-believe?lang=eng
+      - text: Scriptures
+        href: https://www.churchofjesuschrist.org/study/scriptures?lang=eng
+      - text: Worship With Us
+        href: worship/index.html
+  - title: Community Resources
+    image: young_woman_writing_letter.jpg
+    links:
+      - text: Local Self-Reliance Classes
+        href: https://quickreg.englishconnect.org/join-now
+      - text: BYU Pathway Education
+        href: https://www.byupathway.edu/
+      - text: Employment Centers
+        href: https://www.churchofjesuschrist.org/life/employment-centers
+      - text: Addiction Recovery Programs
+        href: https://addictionrecovery.churchofjesuschrist.org/
+  - title: Social Media
+    image: philippines_young_women_using_an_ipad.jpeg
+    links:
+      - text: Facebook
+        href: https://www.facebook.com/antiochldsstake
+      - text: Instagram
+        href: https://www.instagram.com/antiochstakeconnect/
+      - text: Young Single Adult Website
+        href: https://ysa.antiochstake.org/
+  - title: Member Resources
+    image: chapel.jpeg
+    links:
+      - text: Stake Calendar
+        href: https://www.churchofjesuschrist.org/calendar
+      - text: Meet With President Hull
+        href: https://calendly.com/thehull6
+      - text: Meet With President Ogden
+        href: https://calendly.com/timogden24
+  - title: Service Opportunities
+    image: service_projects.jpg
+    links:
+      - text: JustServe
+        href: https://www.justserve.org/
+      - text: East County Helping Hands
+        href: https://www.facebook.com/groups/eastcountyhelpinghands/
+  - title: Family History
+    image: mongolian_family.jpg
+    links:
+      - text: Family History Center - Brentwood
+        href: https://www.familysearch.org/en/wiki/Antioch_California_FamilySearch_Center
+      - text: Family History Center - Oakland
+        href: https://www.familysearch.org/en/wiki/Oakland_California_FamilySearch_Center

@@ -1,18 +1,20 @@
 const componentsDir = `./_includes/components/`;
 const lucideIcons = require("@grimlink/eleventy-plugin-lucide-icons");
+const yaml = require("js-yaml");
+
 
 
 module.exports = (eleventyConfig) => {
     eleventyConfig.addPassthroughCopy("public/images");
     eleventyConfig.setWatchThrottleWaitTime(100); // gives tailwind time to compile
     eleventyConfig.addPlugin(lucideIcons);
-
-    let addShortcode = (name) => eleventyConfig.addShortcode(name, require(componentsDir + name.toLowerCase() + '.js'))
-
+    eleventyConfig.addDataExtension("yaml", (contents) => yaml.load(contents));
+    
     return {
         dir: {
             input: "pages",
             includes: "../_includes",
+            data: "../_data",
             output: "_site"
         }
     }

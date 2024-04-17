@@ -3,13 +3,80 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/x-icon" href="public/images/favicon.ico">
-    <link rel="stylesheet" href="public/css/output.css"/>
+    <link rel="icon" type="image/x-icon" href="/public/images/favicon.ico">
+    <link rel="stylesheet" href="/public/css/output.css"/>
     <title>{{ title }}</title>
   </head>
   <body>
-    {% include 'header.njk' %}
+    {# HEADER #}
+    <div class="navbar bg-base-100 content-center flex">
+      <div class="flex-1">
+        <a class="text-start space-y-0 btn btn-lg block btn-ghost px-2" href="/">
+          <div class="text-3xl font-bold">Antioch Stake</div>
+          <div class="text-xs md:text-sm">The Church of Jesus Christ of Latter-day Saints</div>
+        </a>
+      </div>
+      <div class="hidden md:flex">
+        <ul class="menu menu-horizontal px-1">
+          {% for link in main.headerlinks %}
+            <li><a href="{{link.href}}">{{link.text}}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="dropdown dropdown-end">
+        <div tabindex="0" role="button" class="btn btn-ghost md:hidden">
+          {% lucide 'menu' %}
+        </div>
+        <ul tabindex="0" class="menu menu-lg dropdown-content mt-4 z-[1] p-2 shadow-md bg-base-100 w-64">
+          {% for link in main.header_links %}
+            <li><a href="{{link.href}}">{{link.text}}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <img class="w-full pb-8" src="/public/images/picture_of_jesus.jpg"></image>
+
+
     {{ content | safe }}
-    {% include 'footer.njk' %}
+    
+    {# FOOTER #}
+    <div class="p-4">
+      <div class="divider"></div>
+  
+      <div class="flex gap-4 items-center flex-wrap w-full">
+          <a class="cursor-pointer" href="https://www.churchofjesuschrist.org/study/scriptures/nt/gal/3?lang=eng&amp;id=26-28#p27">
+              <img class="h-40 w-50" src="/public/images/stake_logo.jpg"></img>
+          </a>
+          <div class="flex flex-col">
+              <a class="btn btn-square btn-ghost" href="https://www.facebook.com/antiochldsstake">
+                  {% lucide 'facebook', {'size': 32} %}
+              </a>
+              <a class="btn btn-square btn-ghost" href="https://www.instagram.com/antiochstakeconnect/">
+                  {% lucide 'instagram', {'size': 32} %}
+              </a>
+              <p class="py-2">Contact:<br>(925) 207-1832</p>
+          </div>
+          <a class="btn mx-auto md:mr-0" href="#">
+              {% lucide 'chevron-up' %}
+              Return to Top
+          </a>
+      </div>
+  
+      <p class="text-sm font-bold pt-4">Disclaimer</p>
+      <p class="text-xs italic">
+          AntiochStake.org is an unofficial site of The Church of Jesus Christ of Latter-Day Saints. Its mission is to
+              share information about the church as it relates to the Antioch area (called the Antioch California Stake),
+              including news, events, and articles concerning a broad range of interests and people, but with the singular
+              mission of improving our connection to christ and serving God's children. While we endeavor to supply accurate
+              information on this site, errors and omissions may occur. The Antioch California Stake does not accept any
+              liability, direct or indirect, for any loss or damage which may directly or indirectly result from any advice,
+              opinion, information, representation or omission, whether negligent or otherwise, contained on this site. You
+              are solely responsible for the actions you take in reliance on the content on, or accessed through, this site.
+              Outbound links are provided only as a convenience, and do not imply the Antioch California Stake endorses,
+              checks, or approves of the third-party site. Information appearing on this site may only be reproduced with
+              prior approval from the Antioch California Stake.
+      </p>
+  </div>
   </body>
 </html>
