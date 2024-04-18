@@ -9,7 +9,10 @@ module.exports = (eleventyConfig) => {
     eleventyConfig.setWatchThrottleWaitTime(100); // gives tailwind time to compile
     eleventyConfig.addPlugin(lucideIcons);
     eleventyConfig.addDataExtension("yaml", (contents) => yaml.load(contents));
-    
+
+    eleventyConfig.addFilter("map", (address) => 
+            "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(address))
+
     return {
         dir: {
             input: "pages",

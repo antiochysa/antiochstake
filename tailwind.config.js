@@ -18,6 +18,7 @@ module.exports = {
           light: {
             ...require("daisyui/src/theming/themes")["light"],
             primary: "#007da5",
+            "base-200": "#FAFAFA"
           },
         },
       ],

@@ -35,7 +35,11 @@
       </div>
     </div>
 
-    <img class="w-full pb-8" src="/public/images/picture_of_jesus.jpg"></image>
+    <div class="relative overflow-hidden w-full mb-8">
+      <img class="object-cover w-full h-full" src="/public/images/picture_of_jesus.jpg"></image>
+      {# TODO: add text to image itself #}
+      {# <h1 class="absolute p-4 bottom-0 text-2xl lg:text-8xl font-bold [word-spacing:100vw] ">Be One In Christ</h1> #}
+    </div>
 
 
     {{ content | safe }}
@@ -64,7 +68,7 @@
       </div>
   
       <p class="text-sm font-bold pt-4">Disclaimer</p>
-      <p class="text-xs italic">
+      <p class="text-xs text-pretty italic">
           AntiochStake.org is an unofficial site of The Church of Jesus Christ of Latter-Day Saints. Its mission is to
               share information about the church as it relates to the Antioch area (called the Antioch California Stake),
               including news, events, and articles concerning a broad range of interests and people, but with the singular
