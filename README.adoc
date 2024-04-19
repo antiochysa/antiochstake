@@ -1,0 +1,9 @@
+
+
+== Image Notes
+
+.Compression
+`for x in *.jpg; do convert "$x" -sampling-factor 4:2:0 -quality 80 -interlace JPEG "reduced/$x"; done`
+
+Card images should be 480px width.
+`-resize x480`

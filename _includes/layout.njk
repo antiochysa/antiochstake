@@ -4,7 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="generator" content="{{ eleventy.generator }}">
-{# TODO: add SEO meta tags #}
+    <meta name="description" content="{{ description }}">
+
     <link rel="icon" type="image/x-icon" href="/public/images/favicon.ico">
     <link rel="stylesheet" href="/public/css/output.css"/>
     <title>{{ title }}</title>
@@ -38,7 +39,7 @@
     </div>
 
     <a class="w-full inline-block overflow-hidden mb-8" href="https://www.churchofjesuschrist.org/study/scriptures/nt/john/17?lang=eng&id=20-22#p20">
-      <img class="block w-full h-full hover:scale-105 transition-all duration-500" src="/public/images/header.jpg"></img>
+      <img class="block w-full h-full hover:scale-105 transition-all duration-500" src="/public/images/header.jpg" alt="Be One In Christ"></img>
     </a>
 
     {{ content | safe }}
@@ -48,14 +49,14 @@
       <div class="divider"></div>
   
       <div class="flex gap-4 items-center flex-wrap w-full">
-          <a class="cursor-pointer" href="https://www.churchofjesuschrist.org/study/scriptures/nt/gal/3?lang=eng&amp;id=26-28#p27">
-              <img class="h-40 w-50" src="/public/images/stake_logo.jpg"></img>
+          <a class="cursor-pointer" href="https://www.churchofjesuschrist.org/study/scriptures/nt/gal/3?lang=eng&amp;id=26-28#p27" title="Be One In Christ">
+              <img class="h-40 w-50" src="/public/images/stake_logo.jpg" alt="Be One In Christ"></img>
           </a>
           <div class="flex flex-col">
-              <a class="btn btn-square btn-ghost" href="https://www.facebook.com/antiochldsstake">
+              <a class="btn btn-square btn-ghost" href="https://www.facebook.com/antiochldsstake" title="Facebook">
                   {% lucide 'facebook', {'size': 32} %}
               </a>
-              <a class="btn btn-square btn-ghost" href="https://www.instagram.com/antiochstakeconnect/">
+              <a class="btn btn-square btn-ghost" href="https://www.instagram.com/antiochstakeconnect/" title="Instagram">
                   {% lucide 'instagram', {'size': 32} %}
               </a>
               <p class="py-2">Contact:<br>(925) 207-1832</p>

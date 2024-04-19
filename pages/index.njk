@@ -1,12 +1,13 @@
 ---
 title: Antioch Stake
 layout: layout.njk
+description: Page for the Antioch, CA Stake of The Church of Jesus Christ of Latter-day Saints. Contains various links to different resource
 ---
 
 <div class="flex flex-row flex-wrap container mx-auto justify-center gap-8 px-4">
     {% for card in main.cards %}
       <div class="card w-full lg:w-96 bg-base-200 shadow-xl shrink-0">
-        <figure><img class="aspect-video object-cover" src="public/images/{{card.image}}"/></figure>
+        <figure><img class="aspect-video object-cover" src="public/images/{{card.image}}" alt="{{ card.image | imgalt }}"/></figure>
         <div class="card-body">
             <h2 class="card-title pb-2">{{card.title}}</h2>
             {% for link in card.links %}
@@ -25,10 +26,10 @@ layout: layout.njk
           <h2 class="card-title h-fit flex-1">Upcoming Events</h2>
           <a class="btn btn-outline btn-primary float-end" href="https://templehillevents.com/">
             Oakland Temple Hill Events
-        </a>
+          </a>
         </div>
 
-        <iframe class="h-[1200px] w-full" src="https://www.calendarwiz.com/eventboard/?crd=antiochstake" id="cw_eventboard_antiochstake"></iframe>
+        <iframe class="h-[1200px] w-full" src="https://www.calendarwiz.com/eventboard/?crd=antiochstake" id="cw_eventboard_antiochstake" title="Event Calendar"></iframe>
       </div>
     </div>
 </div>
