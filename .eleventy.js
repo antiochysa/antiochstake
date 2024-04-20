@@ -2,7 +2,8 @@ const lucideIcons = require("@grimlink/eleventy-plugin-lucide-icons");
 const yaml = require("js-yaml");
 
 module.exports = (eleventyConfig) => {
-    eleventyConfig.addPassthroughCopy("public/images");
+    eleventyConfig.addPassthroughCopy("src/images");
+    eleventyConfig.addPassthroughCopy(".htaccess");
     eleventyConfig.setWatchThrottleWaitTime(100); // gives tailwind time to compile
 
     eleventyConfig.addPlugin(lucideIcons);
@@ -15,9 +16,7 @@ module.exports = (eleventyConfig) => {
 
     return {
         dir: {
-            input: "pages",
-            includes: "../_includes",
-            data: "../_data",
+            input: "src",
             output: "_site"
         }
     }

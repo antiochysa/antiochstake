@@ -7,17 +7,17 @@ description: Page for the Antioch, CA Stake of The Church of Jesus Christ of Lat
 <div class="flex flex-row flex-wrap container mx-auto justify-center gap-8 px-4">
     {% for card in main.cards %}
       <div class="card w-full lg:w-96 bg-base-200 shadow-xl shrink-0">
-        <figure><img class="aspect-video object-cover" src="public/images/{{card.image}}" alt="{{ card.image | imgalt }}"/></figure>
+        <figure><img class="aspect-video object-cover" src="/images/{{card.image}}" alt="{{ card.image | imgalt }}"/></figure>
         <div class="card-body">
             <h2 class="card-title pb-2">{{card.title}}</h2>
             {% for link in card.links %}
                 <a class="btn btn-outline btn-primary btn-block" href="{{link.href}}">
                     {{link.text}}
                 </a>
-            {% endfor %}
+            {%- endfor %}
         </div>
       </div>
-    {% endfor %}
+    {%- endfor %}
 
     <div class="basis-full h-0"></div>
     <div class="card grow shadow-xl" id="upcoming-events">

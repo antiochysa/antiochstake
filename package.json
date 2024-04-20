@@ -2,9 +2,9 @@
   "scripts": {
     "dev": "npm-run-all -p dev:*",
     "build": "run-s build:*",
-    "build:tailwind": "tailwindcss -i public/css/input.css -o _site/public/css/output.css --minify",
+    "build:tailwind": "tailwindcss -i src/css/input.css -o _site/css/output.css --minify",
     "build:11ty": "eleventy",
-    "dev:tailwind": "tailwindcss -i public/css/input.css -o _site/public/css/output.css --watch --minify",
+    "dev:tailwind": "tailwindcss -i src/css/input.css -o _site/css/output.css --watch --minify",
     "dev:11ty": "npx eleventy --serve"
   },
   "devDependencies": {
