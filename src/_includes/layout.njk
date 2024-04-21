@@ -23,7 +23,7 @@
         <ul class="menu menu-horizontal px-1">
           {% for link in main.headerlinks %}
             <li><a href="{{link.href}}">{{link.text}}</a></li>
-          {% endfor %}
+          {%- endfor %}
         </ul>
       </div>
       <div class="dropdown dropdown-end">
@@ -31,7 +31,7 @@
           {% lucide 'menu' %}
         </div>
         <ul tabindex="0" class="menu menu-lg dropdown-content mt-4 z-[1] p-2 shadow-md bg-base-100 w-64">
-          {% for link in main.header_links %}
+          {% for link in main.headerlinks %}
             <li><a href="{{link.href}}">{{link.text}}</a></li>
           {% endfor %}
         </ul>
