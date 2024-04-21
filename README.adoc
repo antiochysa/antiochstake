@@ -1,9 +1,44 @@
+= Antioch Stake Website
+This repository holds the source code for generating the static website for the Antioch Stake hosted at `antiochstake.org`
 
+== Getting Started
+. Install npm
+. Run `npm install` to get all of the dependencies
+. Run `npm run dev` to start a live server (css changes sometimes require a browser refresh)
+. Run `npm run build` to generate the final site. Output will be in `_site`
+. Simply copy the final site to `ftp.antiochstake.org` under the `public_html` directory
 
-== Image Notes
+== Technology Used
+
+https://www.11ty.dev/[Eleventy]:: The static site generator
+https://mozilla.github.io/nunjucks/templating.html[Nunjucks]:: Templating language
+https://tailwindcss.com/docs/installation[tailwindcss]:: CSS library
+https://daisyui.com/components/[daisyUI]:: Tailwind component library
+
+== Additional Information
+
+Most code is contained in `src`.
+Each page is in this directory.
+
+`src/_data` contains a yaml file with all data that gets repeated. 
+
+`src/_includes` contains the layout file.
+Each page sets this file as its layout to provide a common header and footer.
+
+`src/css/input.css` can mostly be ignored.
+This is used by tailwind for generating its output which goes directly in `_site`.
+
+`old_reference` contains the previous version of the website.
+
+== Notes
+=== Images
+
+Header is 2160p (4k) while card images are 480p.
+
+Useful magick commands:
 
 .Compression
 `for x in *.jpg; do convert "$x" -sampling-factor 4:2:0 -quality 80 -interlace JPEG "reduced/$x"; done`
 
-Card images should be 480px width.
-`-resize x480`
+.Resize
+`... -resize x480`
