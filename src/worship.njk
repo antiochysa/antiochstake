@@ -10,7 +10,7 @@ description: Page for the Antioch, CA Stake of The Church of Jesus Christ of Lat
       <div class="card-body gap-0">
         <div class="flex flex-col items-center text-center">
           <h2 class="card-title text-center">{{meetinghouse.name}}</h2>
-          <a class="btn btn-link p-0" href="{{ meetinghouse.address | map }}">
+          <a class="btn btn-link p-0" href="{{ meetinghouse | map | safe }}">
             {% lucide 'map-pin' %}
             {{meetinghouse.address}}
           </a>
