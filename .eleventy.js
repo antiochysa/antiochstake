@@ -3,8 +3,8 @@ const yaml = require("js-yaml");
 
 module.exports = (eleventyConfig) => {
     eleventyConfig.addPassthroughCopy("src/images");
-    eleventyConfig.addPassthroughCopy(".htaccess");
-    eleventyConfig.setWatchThrottleWaitTime(100); // gives tailwind time to compile
+    eleventyConfig.addPassthroughCopy("src/css/output.css")
+    eleventyConfig.addPassthroughCopy("src/.htaccess");
 
     eleventyConfig.addPlugin(lucideIcons);
     eleventyConfig.addDataExtension("yaml", (contents) => yaml.load(contents));

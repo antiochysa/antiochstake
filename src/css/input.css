@@ -2,3 +2,9 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer components {
+    .btn-plain-link {
+        @apply btn-link no-underline hover:no-underline text-base-content;
+    }
+}
