@@ -18,9 +18,10 @@ https://daisyui.com/components/[daisyUI]:: Tailwind component library
 == Additional Information
 
 Most code is contained in `src`.
-Each page is in this directory.
-
-`src/_data` contains a yaml file with all data that gets repeated. 
+Each page is in the top level directory.
+Pages contain front matter written in yaml.
+The front matter includes metavalues like the title and description.
+It also includes any data that is repeatedly written using for loops.
 
 `src/_includes` contains the layout file.
 Each page sets this file as its layout to provide a common header and footer.

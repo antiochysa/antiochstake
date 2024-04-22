@@ -1,14 +1,15 @@
 const lucideIcons = require("@grimlink/eleventy-plugin-lucide-icons");
-const yaml = require("js-yaml");
 
 module.exports = (eleventyConfig) => {
+    // PASSTHROUGH
     eleventyConfig.addPassthroughCopy("src/images");
     eleventyConfig.addPassthroughCopy("src/css/output.css")
     eleventyConfig.addPassthroughCopy("src/.htaccess");
 
+    // PLUGINS
     eleventyConfig.addPlugin(lucideIcons);
-    eleventyConfig.addDataExtension("yaml", (contents) => yaml.load(contents));
 
+    // FILTERS
     eleventyConfig.addFilter("map", (location) => {
         const url = new URL("https://www.google.com/maps/search/");
         url.searchParams.append("api", "1")
