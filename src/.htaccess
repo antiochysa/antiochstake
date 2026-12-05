@@ -1,16 +1,19 @@
 ErrorDocument 404 https://antiochstake.org/
+
 # Local Unit Ward URL Redirects
 Redirect /hillcrest https://local.churchofjesuschrist.org/en/units/us/ca/hillcrest-ward
 Redirect /ysa https://ysa.antiochstake.org
 Redirect /antioch https://local.churchofjesuschrist.org/en/units/us/ca/antioch-ward
-Redirect /pittsburg4th https://local.churchofjesuschrist.org/es/units/us/ca/pittsburg-4th-ward-spanish
-Redirect /brentwood3rd https://local.churchofjesuschrist.org/en/units/us/ca/brentwood-3rd-ward
 Redirect /brentwood1st https://local.churchofjesuschrist.org/en/units/us/ca/brentwood-1st-ward
-Redirect /brentwood4th https://local.churchofjesuschrist.org/es/units/us/ca/brentwood-4th-branch-spanish
 Redirect /brentwood2nd https://local.churchofjesuschrist.org/en/units/us/ca/brentwood-2nd-ward
+Redirect /brentwood3rd https://local.churchofjesuschrist.org/en/units/us/ca/brentwood-3rd-ward
+Redirect /brentwood4th https://local.churchofjesuschrist.org/es/units/us/ca/brentwood-4th-branch-spanish
 Redirect /marshcreek https://local.churchofjesuschrist.org/en/units/us/ca/marsh-creek-ward
 Redirect /oakley1st https://local.churchofjesuschrist.org/en/units/us/ca/oakley-1st-ward
+Redirect /oakley2nd https://local.churchofjesuschrist.org/to/units/us/ca/oakley-2nd-ward-tongan
 Redirect /pittsburg1st https://local.churchofjesuschrist.org/en/units/us/ca/pittsburg-1st-ward
+Redirect /pittsburg3rd https://local.churchofjesuschrist.org/to/units/us/ca/pittsburg-3rd-ward-tongan
+Redirect /pittsburg4th https://local.churchofjesuschrist.org/es/units/us/ca/pittsburg-4th-ward-spanish
 
 # Begin EnforceSSL antiochstake.org
 <IfModule mod_rewrite.c>
