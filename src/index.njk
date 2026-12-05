@@ -1,6 +1,7 @@
 ---
 title: Antioch Stake
 layout: layout.njk
+calendar: true
 description: Links and resource for the Antioch, CA Stake of The Church of Jesus Christ of Latter-day Saints
 
 cards:
@@ -33,15 +34,6 @@ cards:
         href: https://www.facebook.com/antiochldsstake
       - text: Instagram
         href: https://www.instagram.com/antiochstakeconnect/
-  - title: Member Resources
-    image: chapel.jpg
-    links:
-      - text: Stake Calendar
-        href: https://www.churchofjesuschrist.org/calendar
-      #- text: Meet With President Hull
-      #  href: https://calendly.com/thehull6
-      # - text: Meet With President Ogden
-      #  href: https://calendly.com/timogden24 
   - title: Service Opportunities
     image: service_projects.jpg
     links:
@@ -75,18 +67,37 @@ cards:
       </div>
     {%- endfor %}
 
-    {# <div class="basis-full h-0"></div>
-    <div class="card grow shadow-xl" id="upcoming-events">
-      <div class="card-body p-2 gap-2">
-        <div class="flex items-center px-6 gap-4">
-          <h2 class="card-title h-fit flex-1">Upcoming Events</h2>
-          <a class="btn btn-outline btn-primary float-end" href="https://templehillevents.com/">
-            Oakland Temple Hill Events
-          </a>
+    <div class="basis-full h-0"></div>
+    <section class="card w-full max-w-[1216px] bg-base-200 shadow-xl" id="upcoming-events" aria-labelledby="upcoming-events-heading">
+      <div class="card-body p-4 sm:p-5 gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <h2 class="text-lg sm:text-xl font-semibold whitespace-nowrap" id="upcoming-events-heading">
+              Upcoming Events - <span id="cal-title" class="inline-block w-[9.5rem] sm:w-[10.5rem]"></span>
+            </h2>
+            <div class="join" role="group" aria-label="Calendar navigation">
+              <button type="button" id="cal-prev-btn" class="btn btn-sm btn-outline btn-primary join-item px-2" aria-label="Previous month">{% lucide 'chevron-left', {'size': 16} %}</button>
+              <button type="button" id="cal-next-btn" class="btn btn-sm btn-outline btn-primary join-item px-2" aria-label="Next month">{% lucide 'chevron-right', {'size': 16} %}</button>
+            </div>
+            <button type="button" id="cal-today-btn" class="btn btn-sm btn-outline btn-primary hidden">Today</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <label for="ward-filter" class="sr-only">Filter by ward</label>
+            <select id="ward-filter" class="select select-bordered select-sm bg-base-200 w-48 sm:w-56" aria-label="Filter activities by ward">
+              <option value="all">All Wards &amp; Stake</option>
+            </select>
+            <div class="join shrink-0" role="group" aria-label="Calendar view">
+              <button type="button" id="cal-view-month" class="btn btn-sm btn-outline btn-primary join-item" aria-pressed="false">Month</button>
+              <button type="button" id="cal-view-list" class="btn btn-sm btn-outline btn-primary join-item" aria-pressed="false">List</button>
+            </div>
+          </div>
         </div>
-        <p class="px-6">You may find additional events by checking each individual ward's website listed on the <a href="/worship" class="underline">Worship With Us</a> page.</p>
-        <iframe class="h-[1200px] w-full" src="https://www.calendarwiz.com/eventboard/?crd=antiochstake" id="cw_eventboard_antiochstake" title="Event Calendar"></iframe>
+        <p id="stake-calendar-status" class="text-sm text-base-content/70 hidden" role="status" aria-live="polite"></p>
+        <div id="stake-calendar"></div>
+        <p class="text-xs text-base-content/70">
+          Select any activity to view its details page on local.churchofjesuschrist.org. For members view the <a href="https://www.churchofjesuschrist.org/calendar" target="_blank" rel="noopener noreferrer" class="underline">Stake Calendar</a> for all events (requires login).
+        </p>
       </div>
-    </div> #}
+    </section>
 </div>
 

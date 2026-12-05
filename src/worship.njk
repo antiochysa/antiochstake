@@ -2,75 +2,10 @@
 title: Worship With Us
 layout: layout.njk
 description: Chapels and service times for the Antioch, CA Stake of The Church of Jesus Christ of Latter-day Saints
-
-meetinghouses:
-  - name: Brentwood/Antioch Stake Center
-    address: 2350 Jeffery Way, Brentwood, CA
-    maps_id: ChIJa4Nl87_4j4ARv4Vke6kUpLM
-    wards:
-      - name: Hillcrest Ward
-        webpage: /hillcrest
-        time: 10 am
-      - name: Young Single Adult Ward (age 18-35)
-        webpage: /ysa
-        time: 12:30 pm
-  - name: Antioch Chapel
-    address: 3015 Rio Grande Drive, Antioch, CA
-    maps_id: ChIJYTR_VstZhYARKe0mL7ZebME
-    wards:
-      - name: Antioch Ward
-        webpage: /antioch
-        time: 10 am
-      - name: Pittsburg 4th Ward (Spanish)
-        webpage: /pittsburg4th
-        time: 12:30 pm
-  - name: Brentwood/Discovery Bay Chapel
-    address: 1101 McClarren Rd, Brentwood, CA
-    maps_id: ChIJc_NXIrj-j4ARrI0AINYV3K8
-    wards:
-      - name: Brentwood 3rd Ward
-        webpage: /brentwood3rd
-        time: 9 am
-      - name: Brentwood 1st Ward
-        webpage: /brentwood1st
-        time: 11:30 am
-      - name: Brentwood 4th Branch (Spanish)
-        webpage: /brentwood4th
-        time: 1:30 pm
-  - name: Brentwood Chapel
-    address: 1875 Highland Way, Brentwood, CA
-    maps_id: ChIJbalt2K_5j4ARHs4lF68opvU
-    wards:
-      - name: Brentwood 2nd Ward
-        webpage: /brentwood2nd
-        time: 9 am
-      - name: Marsh Creek Ward
-        webpage: /marshcreek
-        time: 10:30 am
-  - name: Oakley Chapel
-    address: 1432 Laurel Road, Oakley, CA
-    maps_id: ChIJtVWonKr4j4AR7M9i8wCItS8
-    wards:
-      - name: Oakley 1st Ward
-        webpage: /oakley1st
-        time: 9 am
-      - name: Oakley 2nd Ward (Tongan)
-        webpage: /oakley2nd
-        time: 12 pm
-  - name: Pittsburg Chapel
-    address: 2201 Golf Club Road, Pittsburg, CA
-    maps_id: ChIJydYemQ9chYARVtE2KmMIHPg
-    wards:
-      - name: Pittsburg 1st Ward
-        webpage: /pittsburg1st
-        time: 10 am
-      - name: Pittsburg 3rd Ward (Tongan)
-        webpage: /pittsburg3rd
-        time: 12 pm
 ---
 
 <div class="flex flex-row flex-wrap container mx-auto justify-center gap-8 px-4 pb-4">
-  {% for meetinghouse in meetinghouses %}
+  {% for meetinghouse in stake.meetinghouses %}
     <div class="card w-full lg:w-96 bg-base-200 shadow-xl shrink-0">
       <div class="card-body gap-0">
         <div class="flex flex-col items-center text-center">

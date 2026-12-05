@@ -1,10 +1,20 @@
 const lucideIcons = require("@grimlink/eleventy-plugin-lucide-icons");
+const yaml = require("js-yaml");
 
 module.exports = (eleventyConfig) => {
+    // DATA EXTENSIONS
+    eleventyConfig.addDataExtension("yml,yaml", (contents) => yaml.load(contents));
     // PASSTHROUGH
+    eleventyConfig.setServerPassthroughCopyBehavior("passthrough");
+    eleventyConfig.setServerOptions({
+        watch: ["src/css/output.css"],
+    });
     eleventyConfig.addPassthroughCopy("src/images");
-    eleventyConfig.addPassthroughCopy("src/css/output.css")
-    eleventyConfig.addPassthroughCopy("src/.htaccess");
+    eleventyConfig.addPassthroughCopy("src/css/output.css");
+    eleventyConfig.addPassthroughCopy("src/js");
+    if (process.argv.includes("--serve")) {
+        eleventyConfig.addPassthroughCopy({ "calendar/stake-events.json": "stake-events.json" });
+    }
 
     // PLUGINS
     eleventyConfig.addPlugin(lucideIcons);

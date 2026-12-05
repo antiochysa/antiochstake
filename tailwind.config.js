@@ -3,7 +3,7 @@ const defaultTheme = require('tailwindcss/defaultTheme')
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-    content: ["./src/**/*.njk"],
+    content: ["./src/**/*.njk", "./src/js/**/*.js"],
     plugins: [require("daisyui")],
     theme: {
       extend: {

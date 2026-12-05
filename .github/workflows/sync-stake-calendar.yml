@@ -1,0 +1,40 @@
+name: Sync Antioch Stake Calendar
+
+on:
+  schedule:
+    # Runs nightly at 3:00 AM Pacific (11:00 UTC)
+    - cron: '0 11 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-events:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install YAML parser
+        run: npm install --no-save js-yaml
+
+      - name: Fetch public activities for all 14 Antioch Stake units
+        run: node calendar/fetch-stake-events.mjs
+
+      - name: Commit updated stake-events.json if changed
+        run: |
+          git config user.name "Antioch Stake Calendar Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add calendar/stake-events.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(calendar): nightly sync of Antioch Stake ward activities"
+            git push
+          else
+            echo "No calendar changes detected."
+          fi

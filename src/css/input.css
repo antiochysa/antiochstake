@@ -7,4 +7,182 @@
     .btn-plain-link {
         @apply btn-link no-underline hover:no-underline text-base-content;
     }
+
+    .btn-outline.btn-primary:disabled {
+        @apply bg-transparent border-primary text-primary;
+        opacity: 0.35;
+    }
+}
+
+/* FullCalendar theme matched to antiochstake.org DaisyUI light theme */
+
+#stake-calendar {
+    --fc-border-color: #e5e7eb;
+    --fc-neutral-bg-color: #f3f4f6;
+    --fc-list-event-hover-bg-color: rgba(0, 124, 163, 0.06);
+    --fc-today-bg-color: rgba(0, 124, 163, 0.08);
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+#stake-calendar .fc-col-header-cell-cushion {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #4b5563;
+    padding: 0.35rem 0.25rem;
+}
+
+#stake-calendar .fc-daygrid-day-number {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #374151;
+    padding: 0.15rem 0.35rem;
+}
+
+#stake-calendar .fc-day-today .fc-daygrid-day-number {
+    color: #007ca3;
+    font-weight: 700;
+}
+
+#stake-calendar .fc-day-disabled {
+    background-color: rgba(0, 0, 0, 0.025);
+}
+
+#stake-calendar .fc-daygrid-event {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-left-width: 3px;
+    border-radius: 0.375rem;
+    margin: 1px 2px;
+    padding: 0;
+    white-space: normal;
+    transition: background-color 120ms ease, box-shadow 120ms ease;
+}
+
+#stake-calendar .fc-daygrid-event:hover {
+    background: #f3f7f9;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+#stake-calendar .fc-daygrid-more-link {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #007ca3;
+    padding: 0 0.25rem;
+}
+
+#stake-calendar .fc-stake-month-event {
+    padding: 0.12rem 0.3rem;
+    line-height: 1.15;
+    color: #1f2937;
+    overflow: hidden;
+}
+
+#stake-calendar .fc-stake-month-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem;
+    font-size: 0.6875rem;
+    color: #4b5563;
+}
+
+#stake-calendar .fc-stake-ward-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-weight: 600;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#stake-calendar .fc-stake-dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 9999px;
+    flex-shrink: 0;
+}
+
+#stake-calendar .fc-stake-time {
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+#stake-calendar .fc-stake-month-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #111827;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* List view */
+#stake-calendar .fc-list {
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+#stake-calendar .fc-list-day-cushion {
+    background-color: #f3f4f6;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #1f2937;
+    padding: 0.4rem 0.75rem;
+}
+
+#stake-calendar .fc-list-event td {
+    vertical-align: middle;
+    padding: 0.45rem 0.75rem;
+}
+
+#stake-calendar .fc-list-event-time {
+    font-size: 0.8125rem;
+    color: #4b5563;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+#stake-calendar .fc-list-event-title a {
+    text-decoration: none;
+    color: inherit;
+}
+
+#stake-calendar .fc-stake-list-event {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem 0.75rem;
+    width: 100%;
+    text-decoration: none;
+    color: inherit;
+}
+
+#stake-calendar .fc-stake-list-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #111827;
+}
+
+#stake-calendar .fc-list-event:hover .fc-stake-list-title {
+    color: #007ca3;
+    text-decoration: underline;
+}
+
+#stake-calendar .fc-stake-list-ward {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #374151;
+    background-color: #f3f4f6;
+    border-radius: 9999px;
+    padding: 0.125rem 0.5rem;
+    white-space: nowrap;
 }

@@ -1,0 +1,143 @@
+stake:
+  id: stake-wide
+  chqUnitId: chq-unit-514527
+  name: Antioch California Stake
+  shortName: Stake-Wide
+  activityPageUrl: https://local.churchofjesuschrist.org/en/units/us/ca/antioch-california-stake
+  color: "#007CA3"
+
+meetinghouses:
+  - name: Brentwood/Antioch Stake Center
+    address: 2350 Jeffery Way, Brentwood, CA
+    maps_id: ChIJa4Nl87_4j4ARv4Vke6kUpLM
+    wards:
+      - id: hillcrest
+        chqUnitId: chq-unit-186236
+        name: Hillcrest Ward
+        shortName: Hillcrest
+        webpage: /hillcrest
+        activityPageUrl: https://local.churchofjesuschrist.org/en/units/us/ca/hillcrest-ward
+        time: 10 am
+        color: "#2D6A4F"
+      - id: antioch-ysa
+        chqUnitId: chq-unit-188735
+        name: Antioch YSA Ward
+        shortName: YSA Ward
+        webpage: /ysa
+        redirectUrl: https://ysa.antiochstake.org
+        activityPageUrl: https://local.churchofjesuschrist.org/en/units/us/ca/antioch-ysa-ward
+        time: 12:30 pm
+        color: "#6B4E71"
+
+  - name: Antioch Chapel
+    address: 3015 Rio Grande Drive, Antioch, CA
+    maps_id: ChIJYTR_VstZhYARKe0mL7ZebME
+    wards:
+      - id: antioch-ward
+        chqUnitId: chq-unit-17531
+        name: Antioch Ward
+        shortName: Antioch
+        webpage: /antioch
+        activityPageUrl: https://local.churchofjesuschrist.org/en/units/us/ca/antioch-ward
+        time: 10 am
+        color: "#9A5B2C"
+      - id: pittsburg-4th
+        chqUnitId: chq-unit-211338
+        name: Pittsburg 4th Ward (Spanish)
+        shortName: Pittsburg 4th
+        webpage: /pittsburg4th
+        activityPageUrl: https://local.churchofjesuschrist.org/es/units/us/ca/pittsburg-4th-ward-spanish
+        time: 12:30 pm
+        color: "#A44A3F"
+
+  - name: Brentwood/Discovery Bay Chapel
+    address: 1101 McClarren Rd, Brentwood, CA
+    maps_id: ChIJc_NXIrj-j4ARrI0AINYV3K8
+    wards:
+      - id: brentwood-3rd
+        chqUnitId: chq-unit-279137
+        name: Brentwood 3rd Ward
+        shortName: Brentwood 3rd
+        webpage: /brentwood3rd
+        activityPageUrl: https://local.churchofjesuschrist.org/en/units/us/ca/brentwood-3rd-ward
+        time: 9 am
+        color: "#4F772D"
+      - id: brentwood-1st
+        chqUnitId: chq-unit-16810
+        name: Brentwood 1st Ward
+        shortName: Brentwood 1st
+        webpage: /brentwood1st
+        activityPageUrl: https://local.churchofjesuschrist.org/en/units/us/ca/brentwood-1st-ward
+        time: 11:30 am
+        color: "#3B6B8C"
+      - id: brentwood-4th
+        chqUnitId: chq-unit-2151448
+        name: Brentwood 4th Branch (Spanish)
+        shortName: Brentwood 4th
+        webpage: /brentwood4th
+        activityPageUrl: https://local.churchofjesuschrist.org/es/units/us/ca/brentwood-4th-branch-spanish
+        time: 1:30 pm
+        color: "#B5653B"
+
+  - name: Brentwood Chapel
+    address: 1875 Highland Way, Brentwood, CA
+    maps_id: ChIJbalt2K_5j4ARHs4lF68opvU
+    wards:
+      - id: brentwood-2nd
+        chqUnitId: chq-unit-156507
+        name: Brentwood 2nd Ward
+        shortName: Brentwood 2nd
+        webpage: /brentwood2nd
+        activityPageUrl: https://local.churchofjesuschrist.org/en/units/us/ca/brentwood-2nd-ward
+        time: 9 am
+        color: "#2A6F7F"
+      - id: marsh-creek
+        chqUnitId: chq-unit-423017
+        name: Marsh Creek Ward
+        shortName: Marsh Creek
+        webpage: /marshcreek
+        activityPageUrl: https://local.churchofjesuschrist.org/en/units/us/ca/marsh-creek-ward
+        time: 10:30 am
+        color: "#5C6F47"
+
+  - name: Oakley Chapel
+    address: 1432 Laurel Road, Oakley, CA
+    maps_id: ChIJtVWonKr4j4AR7M9i8wCItS8
+    wards:
+      - id: oakley-1st
+        chqUnitId: chq-unit-186295
+        name: Oakley 1st Ward
+        shortName: Oakley 1st
+        webpage: /oakley1st
+        activityPageUrl: https://local.churchofjesuschrist.org/en/units/us/ca/oakley-1st-ward
+        time: 9 am
+        color: "#7C5D3B"
+      - id: oakley-2nd
+        chqUnitId: chq-unit-1121596
+        name: Oakley 2nd Ward (Tongan)
+        shortName: Oakley 2nd
+        webpage: /oakley2nd
+        activityPageUrl: https://local.churchofjesuschrist.org/to/units/us/ca/oakley-2nd-ward-tongan
+        time: 12 pm
+        color: "#8C4356"
+
+  - name: Pittsburg Chapel
+    address: 2201 Golf Club Road, Pittsburg, CA
+    maps_id: ChIJydYemQ9chYARVtE2KmMIHPg
+    wards:
+      - id: pittsburg-1st
+        chqUnitId: chq-unit-17566
+        name: Pittsburg 1st Ward
+        shortName: Pittsburg 1st
+        webpage: /pittsburg1st
+        activityPageUrl: https://local.churchofjesuschrist.org/en/units/us/ca/pittsburg-1st-ward
+        time: 10 am
+        color: "#3F5E78"
+      - id: pittsburg-3rd
+        chqUnitId: chq-unit-216097
+        name: Pittsburg 3rd Ward (Tongan)
+        shortName: Pittsburg 3rd
+        webpage: /pittsburg3rd
+        activityPageUrl: https://local.churchofjesuschrist.org/to/units/us/ca/pittsburg-3rd-ward-tongan
+        time: 12 pm
+        color: "#7B4B6A"

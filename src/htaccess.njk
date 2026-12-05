@@ -1,0 +1,23 @@
+---
+permalink: /.htaccess
+eleventyExcludeFromCollections: true
+---
+ErrorDocument 404 https://antiochstake.org/
+
+# Local Unit Ward URL Redirects
+{%- for meetinghouse in stake.meetinghouses -%}
+{%- for ward in meetinghouse.wards -%}
+{%- if ward.webpage %}
+Redirect {{ ward.webpage }} {{ ward.redirectUrl or ward.activityPageUrl }}
+{%- endif -%}
+{%- endfor -%}
+{%- endfor %}
+
+# Begin EnforceSSL antiochstake.org
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^(www.)?antiochstake.org$
+RewriteCond %{HTTPS} !=on
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L]
+</IfModule>
+# End EnforceSSL
