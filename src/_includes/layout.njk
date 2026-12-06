@@ -1,13 +1,5 @@
----
-headerlinks:
-  - text: Worship With Us
-    href: /worship
-  - text: Upcoming Events
-    href: "/#upcoming-events"
----
-
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" class="scroll-smooth">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,83 +8,84 @@ headerlinks:
 
     <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
     <link rel="stylesheet" href="/css/output.css"/>
-    {% if calendar %}
     <script defer src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
     <script defer src="/js/stake-calendar.js"></script>
-    {% endif %}
     <title>{{ title }}</title>
   </head>
   <body>
     {# HEADER #}
-    <div class="navbar bg-base-100 content-center flex">
-      <div class="flex-1">
-        <a class="text-start btn btn-plain-link btn-lg block px-2" href="/">
-          <div class="text-3xl font-bold">Antioch Stake</div>
-          <div class="text-xs md:text-sm">The Church of Jesus Christ of Latter-day Saints</div>
-        </a>
-      </div>
-      <div class="hidden md:flex">
-        <ul class="menu menu-horizontal px-1">
-          {% for link in headerlinks %}
-            <li><a href="{{link.href}}">{{link.text}}</a></li>
-          {%- endfor %}
-        </ul>
-      </div>
-      <div class="dropdown dropdown-end">
-        <div tabindex="0" role="button" class="btn btn-ghost md:hidden">
-          {% lucide 'menu' %}
+    <header class="relative w-full mb-6">
+      <div class="relative md:absolute md:inset-x-0 md:top-0 z-20">
+        <div class="container mx-auto max-w-[1248px] px-4 py-2 md:py-3 flex items-center justify-between gap-4">
+          <a class="text-start no-underline text-base-content block md:bg-base-200 md:shadow-md md:rounded-xl md:px-4 md:py-2" href="/">
+            <h1 class="font-serif text-2xl sm:text-3xl font-bold leading-tight">Antioch Stake</h1>
+            <p class="text-xs md:text-sm text-base-content/80">The Church of Jesus Christ of Latter-day Saints</p>
+          </a>
+          <nav aria-label="Primary" class="hidden md:block bg-base-200 shadow-md rounded-xl p-1">
+            <ul class="menu menu-horizontal p-0 gap-1">
+              {% for link in nav %}
+                <li><a class="font-medium text-base-content" href="#{{link.id}}">{{link.text}}</a></li>
+              {%- endfor %}
+            </ul>
+          </nav>
+          <details class="dropdown dropdown-end md:hidden group">
+            <summary class="btn btn-ghost btn-sm px-2 list-none" aria-label="Toggle navigation menu">
+              <span class="group-open:hidden">{% lucide 'menu' %}</span>
+              <span class="hidden group-open:inline">{% lucide 'x' %}</span>
+            </summary>
+            <ul class="menu menu-sm dropdown-content mt-2 z-30 p-1.5 shadow-lg bg-base-100 border border-base-content/25 rounded-box w-48 divide-y divide-base-300">
+              {% for link in nav %}
+                <li><a class="py-2 font-medium" href="#{{link.id}}" onclick="this.closest('details').removeAttribute('open')">{{link.text}}</a></li>
+              {% endfor %}
+            </ul>
+          </details>
         </div>
-        <ul tabindex="0" class="menu menu-lg dropdown-content mt-4 z-[1] p-2 shadow-md bg-base-100 w-64">
-          {% for link in headerlinks %}
-            <li><a href="{{link.href}}">{{link.text}}</a></li>
-          {% endfor %}
-        </ul>
       </div>
-    </div>
 
-    <a class="w-full inline-block overflow-hidden mb-8" href="https://www.churchofjesuschrist.org/study/scriptures/nt/john/17?lang=eng&id=20-22#p20">
-      <img class="block w-full h-full hover:scale-[1.02] transition-all duration-700" src="/images/header.jpg" alt="Be One In Christ"></img>
-    </a>
+      <div class="relative w-full h-48 md:h-60 xl:h-72 overflow-hidden">
+        <img class="block w-full h-full object-cover object-top" src="/images/header-wide.jpg" alt="Jesus Christ">
+        <div class="absolute inset-x-0 bottom-3 md:bottom-4">
+          <div class="container mx-auto max-w-[1248px] px-4 text-right">
+            <a class="inline-flex flex-col md:flex-row items-end md:items-baseline gap-x-2 text-base-content hover:text-primary transition-colors bg-base-200 shadow-md rounded-xl px-3.5 py-1.5" href="https://www.churchofjesuschrist.org/study/scriptures/nt/john/17?lang=eng&id=20-22#p20">
+              <span class="font-serif font-bold text-lg sm:text-xl leading-tight">Be One In Christ</span>
+              <span class="text-xs sm:text-sm text-base-content/60"><span class="hidden md:inline">— </span>John 17:20–22</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
 
     {{ content | safe }}
     
     {# FOOTER #}
-    <div class="p-4">
-      <div class="divider"></div>
-  
-      <div class="flex gap-4 items-center flex-wrap w-full">
-          <a class="h-40 w-50 inline-block overflow-hidden mb-8" href="https://www.churchofjesuschrist.org/study/scriptures/nt/john/17?lang=eng&id=20-22#p20">
-            <img class="block w-full h-full hover:scale-[1.02] transition-all duration-700" src="/images/stake_logo.jpg" alt="Be One In Christ"></img>
+    <footer class="container mx-auto max-w-[1248px] px-4 pt-10 pb-6">
+      <div class="border-t border-base-300/60 pt-6 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-5">
+          <a class="h-32 shrink-0 inline-block overflow-hidden" href="https://www.churchofjesuschrist.org/study/scriptures/nt/john/17?lang=eng&id=20-22#p20">
+            <img class="block h-full w-auto hover:scale-[1.02] transition-all duration-700" src="/images/stake_logo.jpg" alt="Be One In Christ">
           </a>
-          <div class="flex flex-col">
-              <a class="btn btn-square btn-ghost" href="https://www.facebook.com/antiochldsstake" title="Facebook">
-                  {% lucide 'facebook', {'size': 32} %}
+          <div class="space-y-1">
+            <p class="text-sm font-medium">Contact: (925) 331-0581</p>
+            <div class="flex items-center gap-1 -ml-2">
+              <a class="btn btn-sm btn-square btn-ghost" href="https://www.facebook.com/antiochldsstake" aria-label="Facebook" title="Facebook">
+                {% lucide 'facebook', {'size': 20} %}
               </a>
-              <a class="btn btn-square btn-ghost" href="https://www.instagram.com/antiochstakeconnect/" title="Instagram">
-                  {% lucide 'instagram', {'size': 32} %}
+              <a class="btn btn-sm btn-square btn-ghost" href="https://www.instagram.com/antiochstakeconnect/" aria-label="Instagram" title="Instagram">
+                {% lucide 'instagram', {'size': 20} %}
               </a>
-              <p class="py-2">Contact:<br>(925) 331-0581</p>
+            </div>
           </div>
-          <a class="btn mx-auto md:mr-0" href="#">
-              {% lucide 'chevron-up' %}
-              Return to Top
-          </a>
+        </div>
+
+        <a class="btn btn-sm btn-outline" href="#">
+          {% lucide 'chevron-up', {'size': 16} %}
+          Return to Top
+        </a>
       </div>
-  
-      <p class="text-sm font-bold pt-4">Disclaimer</p>
-      <p class="text-xs text-pretty italic">
-          AntiochStake.org is an unofficial site of The Church of Jesus Christ of Latter-Day Saints. Its mission is to
-              share information about the church as it relates to the Antioch area (called the Antioch California Stake),
-              including news, events, and articles concerning a broad range of interests and people, but with the singular
-              mission of improving our connection to christ and serving God's children. While we endeavor to supply accurate
-              information on this site, errors and omissions may occur. The Antioch California Stake does not accept any
-              liability, direct or indirect, for any loss or damage which may directly or indirectly result from any advice,
-              opinion, information, representation or omission, whether negligent or otherwise, contained on this site. You
-              are solely responsible for the actions you take in reliance on the content on, or accessed through, this site.
-              Outbound links are provided only as a convenience, and do not imply the Antioch California Stake endorses,
-              checks, or approves of the third-party site. Information appearing on this site may only be reproduced with
-              prior approval from the Antioch California Stake.
+
+      <p class="mt-6 text-xs text-pretty italic text-base-content/70">
+        <span class="font-semibold not-italic">Disclaimer:</span> AntiochStake.org is not an official website of The Church of Jesus Christ of Latter-day Saints. It is maintained locally by the Antioch California Stake to share area events and resources; for official Church information, visit <a href="https://www.churchofjesuschrist.org/" target="_blank" rel="noopener noreferrer" class="underline">ChurchofJesusChrist.org</a>. While we strive to keep information accurate and up to date, external links and details are provided for convenience without guarantee or endorsement.
       </p>
-  </div>
+    </footer>
   </body>
 </html>

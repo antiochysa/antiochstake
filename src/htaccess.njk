@@ -4,11 +4,16 @@ eleventyExcludeFromCollections: true
 ---
 ErrorDocument 404 https://antiochstake.org/
 
+# Section Redirects
+{%- for link in nav %}
+Redirect /{{ link.id }} /#{{ link.id }}
+{%- endfor %}
+
 # Local Unit Ward URL Redirects
 {%- for meetinghouse in stake.meetinghouses -%}
 {%- for ward in meetinghouse.wards -%}
-{%- if ward.webpage %}
-Redirect {{ ward.webpage }} {{ ward.redirectUrl or ward.activityPageUrl }}
+{%- if ward.id %}
+Redirect /{{ ward.id }} {{ ward.redirectUrl or ward.activityPageUrl }}
 {%- endif -%}
 {%- endfor -%}
 {%- endfor %}

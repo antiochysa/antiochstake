@@ -14,18 +14,24 @@ https://www.11ty.dev/[Eleventy]:: The static site generator
 https://mozilla.github.io/nunjucks/templating.html[Nunjucks]:: Templating language
 https://tailwindcss.com/docs/installation[tailwindcss]:: CSS library
 https://daisyui.com/components/[daisyUI]:: Tailwind component library
+https://fullcalendar.io/[FullCalendar]:: Public stake activities calendar
 
 == Additional Information
 
-Most code is contained in `src`.
-Each page is in the top level directory.
-Pages contain front matter written in yaml.
-The front matter includes metavalues like the title and description.
-It also includes any data that is repeatedly written using for loops.
+Most code is contained in `src`:
 
-`src/_includes` contains the layout file.
-Each page sets this file as its layout to provide a common header and footer.
+* `src/index.njk` is the main single-page site template.
+* `src/htaccess.njk` generates `_site/.htaccess` (section anchor redirects, ward short-URL redirects, and HTTPS enforcement).
+* `src/_includes/layout.njk` provides the common page shell, header banner/nav, and footer.
+* `src/_data/` holds YAML data files consumed by Eleventy templates:
+  ** `stake.yml` — stake/meetinghouse/ward metadata (also read by the calendar sync script and `.htaccess` generator)
+  ** `cards.yml` — Info section resource cards
+  ** `nav.yml` — navbar anchor links and section redirects
+* `src/js/stake-calendar.js` renders the FullCalendar widget from `calendar/stake-events.json` (served locally during `npm run dev` and fetched from GitHub Raw in production).
 
+=== Stake Calendar Sync
+
+A GitHub Action (`.github/workflows/sync-stake-calendar.yml`) runs nightly at 3:00 AM PT (`0 11 * * *`) to run `npm run sync:calendar` (`calendar/fetch-stake-events.mjs`) and commit updated public activities to `calendar/stake-events.json`.
 
 `old_reference` contains the previous version of the website.
 

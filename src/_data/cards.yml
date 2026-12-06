@@ -1,0 +1,49 @@
+- title: What We Believe
+  image: christus_statue.jpg
+  links:
+    - text: Get to Know Us
+      href: https://www.churchofjesuschrist.org/welcome/what-do-latter-day-saints-believe?lang=eng
+    - text: Scriptures
+      href: https://www.churchofjesuschrist.org/study/scriptures?lang=eng
+    - text: Meet With the Missionaries
+      href: https://www.churchofjesuschrist.org/comeuntochrist/ps/meet-with-missionaries
+    - text: Worship With Us
+      href: "#worship"
+
+- title: Community Resources
+  image: young_woman_writing_letter.jpg
+  links:
+    - text: Local Self-Reliance Classes
+      href: https://docs.google.com/forms/d/e/1FAIpQLSfik_VF0iD8_6ZFgP3YQi6vO0wUAGw0lir3Q_2oOYgSB-k4XQ/viewform
+    - text: BYU Pathway Education
+      href: https://www.byupathway.edu/
+    - text: Employment Centers
+      href: https://www.churchofjesuschrist.org/life/employment-centers
+    - text: Addiction Recovery Programs
+      href: https://addictionrecovery.churchofjesuschrist.org/
+
+- title: Social Media
+  image: philippines_young_women_using_an_ipad.jpg
+  links:
+    - text: Facebook
+      href: https://www.facebook.com/antiochldsstake
+    - text: Instagram
+      href: https://www.instagram.com/antiochstakeconnect/
+
+- title: Service Opportunities
+  image: service_projects.jpg
+  links:
+    - text: JustServe
+      href: https://www.justserve.org/
+    - text: East County Helping Hands
+      href: https://www.facebook.com/groups/eastcountyhelpinghands/
+
+- title: Family History
+  image: mongolian_family.jpg
+  links:
+    - text: FamilySearch - Online
+      href: https://www.familysearch.org/en/united-states/
+    - text: Family History Center - Antioch
+      href: https://locations.familysearch.org/en/us/ca/brentwood/2350-jeffery-way?qp=Antioch%2C+California%2C+United+States&lat=38.004892&lng=-121.806033&r=25
+    - text: Family History Center - Oakland
+      href: https://locations.familysearch.org/en/us/ca/oakland/4766-lincoln-avenue?qp=Oakland%2C+California%2C+United+States&lat=37.805306&lng=-122.27058&r=25

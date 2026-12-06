@@ -92,7 +92,7 @@
   }
 
   function buildListEventNode(arg) {
-    const { unitName, color } = arg.event.extendedProps;
+    const { unitShortName, color } = arg.event.extendedProps;
 
     const wrapper = document.createElement(arg.event.url ? 'a' : 'div');
     wrapper.className = 'fc-stake-list-event';
@@ -114,7 +114,7 @@
     dot.style.backgroundColor = color || '#007ca3';
 
     const wardText = document.createElement('span');
-    wardText.textContent = unitName || '';
+    wardText.textContent = unitShortName || '';
 
     ward.append(dot, wardText);
     wrapper.append(title, ward);
@@ -239,14 +239,27 @@
       updateEventCounts(effectiveStart, view.currentEnd);
     }
 
+    const MOBILE_BREAKPOINT = 768;
+    let userChoseView = false;
+
     const calendar = new window.FullCalendar.Calendar(calendarEl, {
-      initialView: window.innerWidth < 640 ? 'listMonth' : 'dayGridMonth',
+      initialView: window.innerWidth < MOBILE_BREAKPOINT ? 'listMonth' : 'dayGridMonth',
       headerToolbar: false,
       validRange: {
         start: toLocalIsoDate(validStartDate),
         end: toLocalIsoDate(validEndDate),
       },
-      height: window.innerWidth < 640 ? 460 : 680,
+      height: window.innerWidth < MOBILE_BREAKPOINT ? 460 : 680,
+      windowResize: () => {
+        const isMobile = window.innerWidth < MOBILE_BREAKPOINT;
+        calendar.setOption('height', isMobile ? 460 : 680);
+        if (!userChoseView) {
+          const targetView = isMobile ? 'listMonth' : 'dayGridMonth';
+          if (calendar.view.type !== targetView) {
+            calendar.changeView(targetView);
+          }
+        }
+      },
       fixedWeekCount: false,
       dayMaxEvents: 2,
       navLinks: false,
@@ -320,8 +333,14 @@
     if (prevBtn) prevBtn.addEventListener('click', () => calendar.prev());
     if (nextBtn) nextBtn.addEventListener('click', () => calendar.next());
     if (todayBtn) todayBtn.addEventListener('click', () => calendar.today());
-    if (monthBtn) monthBtn.addEventListener('click', () => calendar.changeView('dayGridMonth'));
-    if (listBtn) listBtn.addEventListener('click', () => calendar.changeView('listMonth'));
+    if (monthBtn) monthBtn.addEventListener('click', () => {
+      userChoseView = true;
+      calendar.changeView('dayGridMonth');
+    });
+    if (listBtn) listBtn.addEventListener('click', () => {
+      userChoseView = true;
+      calendar.changeView('listMonth');
+    });
 
     filterEl.addEventListener('change', () => {
       calendar.refetchEvents();

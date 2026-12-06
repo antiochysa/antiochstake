@@ -1,89 +1,46 @@
 ---
 title: Antioch Stake
 layout: layout.njk
-calendar: true
 description: Links and resource for the Antioch, CA Stake of The Church of Jesus Christ of Latter-day Saints
-
-cards:
-  - title: What We Believe
-    image: christus_statue.jpg
-    links:
-      - text: Get to Know Us
-        href: https://www.churchofjesuschrist.org/welcome/what-do-latter-day-saints-believe?lang=eng
-      - text: Scriptures
-        href: https://www.churchofjesuschrist.org/study/scriptures?lang=eng
-      - text: Meet With the Missionaries
-        href: https://www.churchofjesuschrist.org/comeuntochrist/ps/meet-with-missionaries
-      - text: Worship With Us
-        href: worship/index.html
-  - title: Community Resources
-    image: young_woman_writing_letter.jpg
-    links:
-      - text: Local Self-Reliance Classes
-        href: https://docs.google.com/forms/d/e/1FAIpQLSfik_VF0iD8_6ZFgP3YQi6vO0wUAGw0lir3Q_2oOYgSB-k4XQ/viewform
-      - text: BYU Pathway Education
-        href: https://www.byupathway.edu/
-      - text: Employment Centers
-        href: https://www.churchofjesuschrist.org/life/employment-centers
-      - text: Addiction Recovery Programs
-        href: https://addictionrecovery.churchofjesuschrist.org/
-  - title: Social Media
-    image: philippines_young_women_using_an_ipad.jpg
-    links:
-      - text: Facebook
-        href: https://www.facebook.com/antiochldsstake
-      - text: Instagram
-        href: https://www.instagram.com/antiochstakeconnect/
-  - title: Service Opportunities
-    image: service_projects.jpg
-    links:
-      - text: JustServe
-        href: https://www.justserve.org/
-      - text: East County Helping Hands
-        href: https://www.facebook.com/groups/eastcountyhelpinghands/
-  - title: Family History
-    image: mongolian_family.jpg
-    links:
-      - text: FamilySearch - Online
-        href: https://www.familysearch.org/en/united-states/
-      - text: Family History Center - Antioch
-        href: https://locations.familysearch.org/en/us/ca/brentwood/2350-jeffery-way?qp=Antioch%2C+California%2C+United+States&lat=38.004892&lng=-121.806033&r=25
-      - text: Family History Center - Oakland
-        href: https://locations.familysearch.org/en/us/ca/oakland/4766-lincoln-avenue?qp=Oakland%2C+California%2C+United+States&lat=37.805306&lng=-122.27058&r=25
 ---
 
-<div class="flex flex-row flex-wrap container mx-auto justify-center gap-8 px-4">
-    {% for card in cards %}
-      <div class="card w-full lg:w-96 bg-base-200 shadow-xl shrink-0">
-        <figure><img class="aspect-video object-cover" src="/images/{{card.image}}" alt="{{ card.image | imgalt }}"/></figure>
-        <div class="card-body">
-            <h2 class="card-title pb-2">{{card.title}}</h2>
-            {% for link in card.links %}
-                <a class="btn btn-outline btn-primary btn-block" href="{{link.href}}">
-                    {{link.text}}
-                </a>
-            {%- endfor %}
+<div class="container mx-auto px-4 space-y-10">
+  {# INFO / RESOURCES #}
+  <section id="info" class="scroll-mt-4" aria-label="Stake Information and Resources">
+    <div class="flex flex-row flex-wrap justify-center gap-6 max-w-[1216px] mx-auto">
+      {% for card in cards %}
+        <div class="card card-compact w-full sm:w-80 bg-base-200 shadow-xl shrink-0">
+          <figure><img class="h-40 w-full object-cover object-top" src="/images/{{card.image}}" alt="{{ card.image | imgalt }}"/></figure>
+          <div class="card-body">
+              <h2 class="card-title text-lg pb-1">{{card.title}}</h2>
+              {% for link in card.links %}
+                  <a class="btn btn-sm btn-outline btn-primary btn-block" href="{{link.href}}">
+                      {{link.text}}
+                  </a>
+              {%- endfor %}
+          </div>
         </div>
-      </div>
-    {%- endfor %}
+      {%- endfor %}
+    </div>
+  </section>
 
-    <div class="basis-full h-0"></div>
-    <section class="card w-full max-w-[1216px] bg-base-200 shadow-xl" id="upcoming-events" aria-labelledby="upcoming-events-heading">
+  {# UPCOMING EVENTS #}
+  <section id="upcoming-events" class="scroll-mt-4 space-y-4" aria-labelledby="upcoming-events-heading">
+    <h2 class="text-2xl font-bold text-center" id="upcoming-events-heading">Upcoming Events</h2>
+    <div class="card w-full max-w-[1216px] mx-auto bg-base-200 shadow-xl">
       <div class="card-body p-4 sm:p-5 gap-3">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-2.5">
-            <h2 class="text-lg sm:text-xl font-semibold whitespace-nowrap" id="upcoming-events-heading">
-              Upcoming Events - <span id="cal-title" class="inline-block w-[9.5rem] sm:w-[10.5rem]"></span>
-            </h2>
+            <h3 id="cal-title" class="text-lg sm:text-xl font-semibold whitespace-nowrap w-[9.5rem] sm:w-[10.5rem]"></h3>
             <div class="join" role="group" aria-label="Calendar navigation">
               <button type="button" id="cal-prev-btn" class="btn btn-sm btn-outline btn-primary join-item px-2" aria-label="Previous month">{% lucide 'chevron-left', {'size': 16} %}</button>
               <button type="button" id="cal-next-btn" class="btn btn-sm btn-outline btn-primary join-item px-2" aria-label="Next month">{% lucide 'chevron-right', {'size': 16} %}</button>
             </div>
             <button type="button" id="cal-today-btn" class="btn btn-sm btn-outline btn-primary hidden">Today</button>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 w-full sm:w-auto">
             <label for="ward-filter" class="sr-only">Filter by ward</label>
-            <select id="ward-filter" class="select select-bordered select-sm bg-base-200 w-48 sm:w-56" aria-label="Filter activities by ward">
+            <select id="ward-filter" class="select select-bordered select-sm bg-base-200 flex-1 min-w-0 sm:flex-none sm:w-56" aria-label="Filter activities by ward">
               <option value="all">All Wards &amp; Stake</option>
             </select>
             <div class="join shrink-0" role="group" aria-label="Calendar view">
@@ -98,6 +55,51 @@ cards:
           Select any activity to view its details page on local.churchofjesuschrist.org. For members view the <a href="https://www.churchofjesuschrist.org/calendar" target="_blank" rel="noopener noreferrer" class="underline">Stake Calendar</a> for all events (requires login).
         </p>
       </div>
-    </section>
+    </div>
+  </section>
+
+  {# WORSHIP WITH US #}
+  <section id="worship" class="scroll-mt-4 space-y-4" aria-labelledby="worship-heading">
+    <h2 class="text-2xl font-bold text-center" id="worship-heading">Worship With Us</h2>
+    <div class="flex flex-row flex-wrap justify-center gap-6 max-w-[1216px] mx-auto">
+      {% for meetinghouse in stake.meetinghouses %}
+        <div class="card card-compact w-full sm:w-80 bg-base-200 shadow-xl shrink-0">
+          <div class="card-body gap-0">
+            <div class="flex flex-col items-center text-center">
+              <h3 class="card-title text-lg text-center">{{meetinghouse.name}}</h3>
+              <a class="btn btn-sm btn-link p-0 h-auto min-h-0" href="{{ meetinghouse | map | safe }}">
+                {% lucide 'map-pin', {'size': 16} %}
+                {{meetinghouse.address}}
+              </a>
+            </div>
+
+            <div class="divider my-1"></div>
+            {% for ward in meetinghouse.wards %}
+              {% if ward.id %}
+                <a class="flex items-center gap-x-1 text-sm font-bold grow-0 underline" href="/{{ward.id}}">
+                  {% lucide 'globe', {"size": "14"} %}
+                  {{ward.name}}
+                </a>
+              {% else %}
+                <h4 class="text-sm font-bold grow-0">{{ward.name}}</h4>
+              {% endif %}
+              <p class="text-sm italic grow-0 pb-2">Sundays {{ward.time}}</p>
+            {%- endfor %}
+          </div>
+        </div>
+      {%- endfor %}
+    </div>
+    <div class="flex justify-center">
+      <div class="card card-compact w-full sm:w-80 bg-base-200 shadow-xl">
+        <div class="card-body items-center text-center">
+          <h3 class="card-title text-lg text-center">Somewhere Else?</h3>
+          <a class="btn btn-sm btn-primary btn-outline" href="https://maps.churchofjesuschrist.org/">
+            {% lucide 'map-pin', {'size': 16} %}
+            Find a Chapel in Your Area
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 </div>
 
